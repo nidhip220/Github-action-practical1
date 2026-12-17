@@ -1,30 +1,39 @@
+
 name: CICD
 
-On:
-  workflow_dispatches:
+# Trigger workflow manually
+on:
+  workflow_dispatch:
 
 jobs:
+  # First job: Code
   code:
     runs-on: ubuntu-latest
     steps:
       - name: Clone the code
-        run: echo "git cloning the code"
+        run: echo "Git cloning the code"
+
+  # Second job: Build
   build:
-      runs-on: ubuntu-latest
-      steps:
-        - name: build using docker
-          run: echo "Building using docker"
+    runs-on: ubuntu-latest
+    needs: code
+    steps:
+      - name: Build using Docker
+        run: echo "Building using Docker"
+
+  # Third job: Test
   test:
     runs-on: ubuntu-latest
+    needs: build
     steps:
-      - name: Running test cases
+      - name: Run test cases
         run: echo "Testing the code"
 
+  # Fourth job: Deploy
   deploy:
     runs-on: ubuntu-latest
+    needs: test
     steps:
-      - name: deploy on the machines
-        run: echo "deploying the code"
-        
-  
-    
+      - name: Deploy on the machines
+        run: echo "Deploying the code"
+
