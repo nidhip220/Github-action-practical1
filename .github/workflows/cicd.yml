@@ -10,32 +10,29 @@ jobs:
   code:
     runs-on: ubuntu-latest
     steps:
-      - name: Clone the code
-        run: echo "Git cloning the code"
+      - name: Clone the source code
+        run: echo "Cloning the source code from GitHub"
 
   # Second job: Build
   build:
-    needs: [code]
+    needs: code
     runs-on: ubuntu-latest
     steps:
-      - name: Build using Docker
-        run: echo "Building using Docker"
+      - name: Build the application using Docker
+        run: echo "Building the application using Docker"
 
   # Third job: Test
   test:
-    needs: [build]
-    runs-on: ubuntu-latest
     needs: build
+    runs-on: ubuntu-latest
     steps:
-      - name: Run test cases
-        run: echo "Testing the code"
+      - name: Execute test cases
+        run: echo "Running test cases"
 
   # Fourth job: Deploy
   deploy:
-    needs: [build,test]
-    runs-on: ubuntu-latest
     needs: test
+    runs-on: ubuntu-latest
     steps:
-      - name: Deploy on the machines
-        run: echo "Deploying the code"
-
+      - name: Deploy the application to the servers
+        run: echo "Deploying the application to the servers"
