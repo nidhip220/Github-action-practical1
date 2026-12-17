@@ -15,7 +15,7 @@ jobs:
 
     steps:
       -name: say hello to everyone
-        run: echo "Hello dosto"
+       run: echo "Hello dosto"
   
 # steps
 should be inside the job
