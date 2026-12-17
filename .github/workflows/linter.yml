@@ -1,4 +1,5 @@
 
+
 name: Auto Linter
 
 # Trigger workflow when Python files are pushed
@@ -13,3 +14,10 @@ jobs:
     steps:
       - name: Checkout/Clone the source code
         uses: actions/checkout@v4
+
+      - name: Install Linter
+        run: pip install ruff
+
+      - name: Run Python Linter
+        run: ruff check .
+
