@@ -1,13 +1,15 @@
-# This code is from git https://github.com/nidhip220/Github-action-practical1/edit/main/
-from flask import Flask, render_template
-app = Flask(__name__)
 
+from flask import Flask, render_template
+
+app = Flask(__name__)
 
 @app.route('/')
 def hello_world():
     return render_template('index.html')
 
-
 @app.route('/health')
 def health():
-    return 'Server is up and running'
+    return 'Server is up and running', 200
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000, debug=True)
